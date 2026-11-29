@@ -3,6 +3,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
     background-color: #f1f5f9;
     color: #1e293b;
     min-height: 100vh;
@@ -15,15 +16,20 @@ main {
     flex: 1;
 }
 
+main.py-5 {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+}
+
 /* Navigation bar */
 .navbar.bg-dark {
     background-color: #14263e !important;
-    padding: 15px 0;
+    padding: 10px 0;
 }
 
 /* Website branding */
 .navbar-brand {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: bold;
 }
 
@@ -34,9 +40,14 @@ main {
 
 /* Page headings */
 h1 {
+    font-size: 32px;
     font-weight: bold;
     color: #14263e;
     margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 26px;
 }
 
 /* Homepage welcome section */
@@ -45,57 +56,75 @@ h1 {
     color: white;
 }
 
-/* Homepage feature cards */
+/* Feature and dashboard cards */
 .card {
     border-radius: 10px;
 }
 
 .card h4 {
+    font-size: 20px;
     color: #14263e;
     font-weight: bold;
+}
+
+/* Dashboard statistics */
+.card-body .fa-2x {
+    font-size: 24px;
+}
+
+.card-body h6 {
+    font-size: 14px;
 }
 
 /* Assignment table */
 .table {
     background-color: white;
     vertical-align: middle;
+    font-size: 14px;
 }
 
 /* Table headings */
 .table-dark th {
     background-color: #14263e;
     color: white;
-    padding: 15px;
+    padding: 12px;
 }
 
 /* Table cells */
 .table td {
-    padding: 15px;
+    padding: 12px;
 }
 
 /* Buttons */
 .btn {
     border-radius: 6px;
+    font-size: 14px;
+}
+
+.btn-sm {
+    font-size: 13px;
 }
 
 /* Shared footer */
 footer.bg-dark {
     background-color: #14263e !important;
     margin-top: auto;
+    font-size: 13px;
 }
 
 /* Form styling */
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .form-group label {
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .form-control,
 .form-select {
-    padding: 10px;
+    padding: 9px;
+    font-size: 14px;
     border-radius: 6px;
 }
