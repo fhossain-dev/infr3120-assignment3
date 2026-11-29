@@ -1,8 +1,101 @@
+/* General website styling */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-a {
-  color: #00B7FF;
+/* Main page content */
+main {
+    flex: 1;
+}
+
+/* Navigation bar */
+.navbar.bg-dark {
+    background-color: #14263e !important;
+    padding: 15px 0;
+}
+
+/* Website branding */
+.navbar-brand {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Navigation links */
+.nav-link {
+    margin-left: 10px;
+}
+
+/* Page headings */
+h1 {
+    font-weight: bold;
+    color: #14263e;
+    margin-bottom: 10px;
+}
+
+/* Homepage welcome section */
+.hero-section {
+    background: linear-gradient(135deg, #14263e, #2563a6);
+    color: white;
+}
+
+/* Homepage feature cards */
+.card {
+    border-radius: 10px;
+}
+
+.card h4 {
+    color: #14263e;
+    font-weight: bold;
+}
+
+/* Assignment table */
+.table {
+    background-color: white;
+    vertical-align: middle;
+}
+
+/* Table headings */
+.table-dark th {
+    background-color: #14263e;
+    color: white;
+    padding: 15px;
+}
+
+/* Table cells */
+.table td {
+    padding: 15px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+}
+
+/* Shared footer */
+footer.bg-dark {
+    background-color: #14263e !important;
+    margin-top: auto;
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    padding: 10px;
+    border-radius: 6px;
 }

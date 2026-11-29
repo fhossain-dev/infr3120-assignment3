@@ -1,11 +1,111 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<%- include('partials/header.ejs') %>
+<%- include('partials/main_nav.ejs') %>
+
+<!-- Main content -->
+<main class="container py-5">
+
+    <!-- Welcome section -->
+    <section class="hero-section text-center p-5 mb-5 rounded">
+
+        <i class="fa-solid fa-graduation-cap fa-4x mb-4"></i>
+
+        <h1 class="display-4 text-white">
+            Welcome to StudyTrack
+        </h1>
+
+        <p class="lead mb-3">
+            Stay Organized. Stay Ahead.
+        </p>
+
+        <p class="mb-4">
+            Manage your assignments, track deadlines,
+            organize priorities and monitor your academic
+            progress in one place.
+        </p>
+
+        <a href="/assignments" class="btn btn-light btn-lg m-2">
+            <i class="fa-solid fa-list-check"></i>
+            View Assignments
+        </a>
+
+        <a href="/assignments/add" class="btn btn-success btn-lg m-2">
+            <i class="fa-solid fa-plus"></i>
+            Add Assignment
+        </a>
+
+    </section>
+
+    <!-- Application features -->
+    <section class="mb-5">
+
+        <h2 class="text-center mb-2">
+            Everything You Need to Stay on Track
+        </h2>
+
+        <p class="text-center text-muted mb-4">
+            A simple and organized approach to managing coursework.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- Assignment management -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center">
+                    <div class="card-body p-4">
+
+                        <i class="fa-solid fa-list-check fa-3x text-primary mb-3"></i>
+
+                        <h4>Manage Assignments</h4>
+
+                        <p class="text-muted">
+                            Create, view, edit and delete your
+                            assignments from one convenient location.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deadline management -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center">
+                    <div class="card-body p-4">
+
+                        <i class="fa-solid fa-calendar-days fa-3x text-success mb-3"></i>
+
+                        <h4>Track Deadlines</h4>
+
+                        <p class="text-muted">
+                            Organize upcoming due dates and
+                            prioritize your most important coursework.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress management -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm text-center">
+                    <div class="card-body p-4">
+
+                        <i class="fa-solid fa-chart-line fa-3x text-primary mb-3"></i>
+
+                        <h4>Monitor Progress</h4>
+
+                        <p class="text-muted">
+                            Update assignment statuses as you
+                            work toward completing your coursework.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer.ejs') %>

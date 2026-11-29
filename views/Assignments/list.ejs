@@ -1,0 +1,73 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<!-- Main content -->
+<main class="container py-5">
+
+    <h1><%= title %></h1>
+    <p class="text-muted">
+        Manage your coursework, deadlines and priorities.
+    </p>
+
+    <!-- Add assignment button -->
+    <a href="/assignments/add" class="btn btn-success mb-4">
+        <i class="fa-solid fa-plus"></i> Add Assignment
+    </a>
+
+    <!-- Responsive assignment table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+
+            <!-- Header row -->
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Due Date</th>
+                    <th>Description</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <!-- Display assignment documents -->
+            <tbody>
+                <% for(let count = 0; count < Assignmentlist.length; count++) { %>
+                    <tr>
+                        <td><%= Assignmentlist[count].name %></td>
+                        <td><%= Assignmentlist[count].course %></td>
+                        <td><%= Assignmentlist[count].dueDate %></td>
+                        <td><%= Assignmentlist[count].description %></td>
+                        <td><%= Assignmentlist[count].priority %></td>
+                        <td><%= Assignmentlist[count].status %></td>
+
+                        <!-- Assignment action buttons -->
+                        <td>
+                            <a href="/assignments/edit/<%= Assignmentlist[count]._id %>"
+                               class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </a>
+
+                            <!-- Delete assignment with confirmation -->
+                            <form method="post"
+                                  action="/assignments/delete/<%= Assignmentlist[count]._id %>"
+                                  style="display: inline;"
+                                  onsubmit="return confirm('Are you sure you want to delete this assignment?');">
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="fa-solid fa-trash"></i> Delete
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+
+        </table>
+    </div>
+
+</main>
+
+<%- include('../partials/footer.ejs') %>

@@ -1,0 +1,90 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<!-- Main content -->
+<main class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <h1><%= title %></h1>
+            <p class="text-muted">
+                Add a new assignment to your coursework tracker.
+            </p>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <!-- Add assignment form -->
+                    <form method="post" action="/assignments/add" autocomplete="off">
+
+                        <fieldset class="form-group">
+                            <label for="name">Assignment Name</label>
+                            <input type="text" class="form-control"
+                                   name="name" id="name"
+                                   placeholder="Enter assignment name"
+                                   required autofocus>
+                        </fieldset>
+
+                        <fieldset class="form-group">
+                            <label for="course">Course Code</label>
+                            <input type="text" class="form-control"
+                                   name="course" id="course"
+                                   placeholder="e.g. INFR 3120U" required>
+                        </fieldset>
+
+                        <fieldset class="form-group">
+                            <label for="dueDate">Due Date</label>
+                            <input type="date" class="form-control"
+                                   name="dueDate" id="dueDate" required>
+                        </fieldset>
+
+                        <fieldset class="form-group">
+                            <label for="description">Description</label>
+                            <textarea class="form-control"
+                                      name="description" id="description"
+                                      rows="4"
+                                      placeholder="Enter assignment details"
+                                      required></textarea>
+                        </fieldset>
+
+                        <fieldset class="form-group">
+                            <label for="priority">Priority</label>
+                            <select class="form-control" name="priority"
+                                    id="priority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </fieldset>
+
+                        <fieldset class="form-group">
+                            <label for="status">Status</label>
+                            <select class="form-control" name="status"
+                                    id="status" required>
+                                <option value="Not Started">Not Started</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </fieldset>
+
+                        <!-- Form buttons -->
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa-solid fa-plus"></i> Add Assignment
+                        </button>
+
+                        <a href="/assignments" class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<%- include('../partials/footer.ejs') %>
