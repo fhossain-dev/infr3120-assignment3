@@ -10,6 +10,11 @@ prioritize tasks, and track their academic progress.
 The application was developed for Assignment 3 of INFR 3120U -
 Web & Script Programming at Ontario Tech University.
 
+## Project Links
+
+- Live Website (Render): https://infr3120-assignment3-41yt.onrender.com
+- GitHub Repository: https://github.com/fhossain-dev/infr3120-assignment3
+
 ## Features
 
 - Professional and responsive homepage
