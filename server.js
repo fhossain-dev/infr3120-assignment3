@@ -4,8 +4,8 @@
  * Module dependencies.
  */
 
-var app = require('../app');
-var debug = require('debug')('infr3120-assignment3:server');
+var app = require('./config/app');
+var debug = require('debug')('webproject:server');
 var http = require('http');
 
 /**
