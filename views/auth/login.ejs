@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyTrack | Login</title>
+
+    <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/@fortawesome/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <%- include('../partials/main_nav') %>
+
+    <main class="container flex-grow-1 py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-7 col-lg-5">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-body p-4 text-center">
+
+                        <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+
+                        <h2 class="fw-bold">Welcome to StudyTrack</h2>
+
+                        <p class="text-muted mb-4">
+                            Sign in to manage your coursework,
+                            assignments and academic progress.
+                        </p>
+
+                        <% if (loginError) { %>
+                            <div class="alert alert-danger">
+                                Authentication was unsuccessful.
+                                Please try again.
+                            </div>
+                        <% } %>
+
+                        <!-- Google authentication -->
+                        <form action="/auth/google" method="GET">
+
+                            <button type="submit"
+                                class="btn btn-outline-dark w-100 py-2 mb-3">
+
+                                <i class="fab fa-google me-2"></i>
+                                Continue with Google
+
+                            </button>
+
+                        </form>
+
+                        <!-- GitHub authentication -->
+                        <form action="/auth/github" method="GET">
+
+                            <button type="submit"
+                                class="btn btn-dark w-100 py-2 mb-3">
+
+                                <i class="fab fa-github me-2"></i>
+                                Continue with GitHub
+
+                            </button>
+
+                        </form>
+
+                        <hr>
+
+                        <p class="text-muted small">
+                            Guests can view assignments.
+                            Sign in to create, edit or delete records.
+                        </p>
+
+                        <a href="/assignments" class="btn btn-link">
+                            Continue as Guest
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

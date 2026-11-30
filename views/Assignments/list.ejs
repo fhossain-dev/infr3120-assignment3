@@ -31,6 +31,44 @@
         Manage your coursework, deadlines and priorities.
     </p>
 
+    <!-- Authentication information -->
+    <% if(isAuthenticated) { %>
+
+        <div class="alert alert-success d-flex align-items-center mb-4">
+
+            <i class="fa-solid fa-circle-check me-2"></i>
+
+            <div>
+                Welcome, <strong><%= user.displayName %></strong>!
+                You are signed in with
+                <strong>
+                    <%= user.provider == 'google' ? 'Google' : 'GitHub' %>.
+                </strong>
+                You can create, edit and delete assignments.
+            </div>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="alert alert-info d-flex justify-content-between
+                    align-items-center flex-wrap gap-2 mb-4">
+
+            <div>
+                <i class="fa-solid fa-circle-info me-2"></i>
+                You are viewing assignments as a guest.
+                Sign in to create, edit or delete assignments.
+            </div>
+
+            <a href="/auth/login" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Login
+            </a>
+
+        </div>
+
+    <% } %>
+
     <!-- Assignment statistics -->
     <div class="row g-3 mb-4">
 
@@ -83,13 +121,19 @@
             <div class="d-flex justify-content-between
                         align-items-center flex-wrap mb-4">
 
-                <h4 class="mb-2">My Assignments</h4>
+                <h4 class="mb-2">Assignments</h4>
 
-                <a href="/assignments/add"
-                   class="btn btn-success mb-2">
-                    <i class="fa-solid fa-plus"></i>
-                    Add Assignment
-                </a>
+                <% if(isAuthenticated) { %>
+
+                    <a href="/assignments/add"
+                       class="btn btn-success mb-2">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Add Assignment
+
+                    </a>
+
+                <% } %>
 
             </div>
 
@@ -97,19 +141,37 @@
 
                 <!-- Empty collection message -->
                 <div class="text-center py-5">
+
                     <i class="fa-solid fa-folder-open
                               fa-3x text-muted mb-3"></i>
 
                     <h4>No Assignments Yet</h4>
 
-                    <p class="text-muted">
-                        Add your first assignment to get started.
-                    </p>
+                    <% if(isAuthenticated) { %>
 
-                    <a href="/assignments/add"
-                       class="btn btn-primary">
-                        Add Assignment
-                    </a>
+                        <p class="text-muted">
+                            Add your first assignment to get started.
+                        </p>
+
+                        <a href="/assignments/add"
+                           class="btn btn-primary">
+                            Add Assignment
+                        </a>
+
+                    <% } else { %>
+
+                        <p class="text-muted">
+                            No assignments are currently available.
+                            Sign in to add an assignment.
+                        </p>
+
+                        <a href="/auth/login"
+                           class="btn btn-primary">
+                            Login
+                        </a>
+
+                    <% } %>
+
                 </div>
 
             <% } else { %>
@@ -121,6 +183,7 @@
                                   table-striped table-hover">
 
                         <thead class="table-dark">
+
                             <tr>
                                 <th>Name</th>
                                 <th>Course</th>
@@ -128,8 +191,13 @@
                                 <th>Description</th>
                                 <th>Priority</th>
                                 <th>Status</th>
-                                <th>Actions</th>
+
+                                <% if(isAuthenticated) { %>
+                                    <th>Actions</th>
+                                <% } %>
+
                             </tr>
+
                         </thead>
 
                         <tbody>
@@ -205,29 +273,37 @@
                                     </td>
 
                                     <!-- Assignment actions -->
-                                    <td class="text-nowrap">
+                                    <% if(isAuthenticated) { %>
 
-                                        <a href="/assignments/edit/<%= Assignmentlist[count]._id %>"
-                                           class="btn btn-primary btn-sm">
-                                            <i class="fa-solid fa-pen"></i>
-                                            Edit
-                                        </a>
+                                        <td class="text-nowrap">
 
-                                        <!-- Delete confirmation -->
-                                        <form method="post"
-                                              action="/assignments/delete/<%= Assignmentlist[count]._id %>"
-                                              style="display: inline;"
-                                              onsubmit="return confirm('Are you sure you want to delete this assignment?');">
+                                            <a href="/assignments/edit/<%= Assignmentlist[count]._id %>"
+                                               class="btn btn-primary btn-sm">
 
-                                            <button type="submit"
-                                                    class="btn btn-danger btn-sm">
-                                                <i class="fa-solid fa-trash"></i>
-                                                Delete
-                                            </button>
+                                                <i class="fa-solid fa-pen"></i>
+                                                Edit
 
-                                        </form>
+                                            </a>
 
-                                    </td>
+                                            <!-- Delete confirmation -->
+                                            <form method="post"
+                                                  action="/assignments/delete/<%= Assignmentlist[count]._id %>"
+                                                  style="display: inline;"
+                                                  onsubmit="return confirm('Are you sure you want to delete this assignment?');">
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm">
+
+                                                    <i class="fa-solid fa-trash"></i>
+                                                    Delete
+
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+
+                                    <% } %>
 
                                 </tr>
 

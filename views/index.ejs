@@ -23,15 +23,43 @@
             progress in one place.
         </p>
 
+        <!-- Public assignment listing -->
         <a href="/assignments" class="btn btn-light btn-lg m-2">
             <i class="fa-solid fa-list-check"></i>
             View Assignments
         </a>
 
-        <a href="/assignments/add" class="btn btn-success btn-lg m-2">
-            <i class="fa-solid fa-plus"></i>
-            Add Assignment
-        </a>
+        <% if(isAuthenticated) { %>
+
+            <!-- Authenticated assignment creation -->
+            <a href="/assignments/add"
+               class="btn btn-success btn-lg m-2">
+
+                <i class="fa-solid fa-plus"></i>
+                Add Assignment
+
+            </a>
+
+            <p class="mt-3 mb-0">
+                Welcome back, <strong><%= user.displayName %></strong>!
+            </p>
+
+        <% } else { %>
+
+            <!-- Guest authentication -->
+            <a href="/auth/login"
+               class="btn btn-success btn-lg m-2">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Sign In
+
+            </a>
+
+            <p class="mt-3 mb-0">
+                Sign in with Google or GitHub to manage assignments.
+            </p>
+
+        <% } %>
 
     </section>
 
@@ -58,8 +86,9 @@
                         <h4>Manage Assignments</h4>
 
                         <p class="text-muted">
-                            Create, view, edit and delete your
-                            assignments from one convenient location.
+                            View assignments and sign in to
+                            create, edit and delete records
+                            from one convenient location.
                         </p>
 
                     </div>
@@ -95,11 +124,59 @@
 
                         <p class="text-muted">
                             Update assignment statuses as you
-                            work toward completing your coursework.
+                            work toward completing your coursework
+                            after signing in.
                         </p>
 
                     </div>
                 </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Authentication information -->
+    <section class="mb-4">
+
+        <div class="card shadow-sm text-center">
+
+            <div class="card-body p-4">
+
+                <i class="fa-solid fa-shield-halved fa-3x text-primary mb-3"></i>
+
+                <h4>Secure Authentication</h4>
+
+                <p class="text-muted">
+
+                    StudyTrack supports authentication through
+                    Google and GitHub accounts. Guests can view
+                    assignments, while authenticated users can
+                    create, update and delete records.
+
+                </p>
+
+                <% if(!isAuthenticated) { %>
+
+                    <a href="/auth/login" class="btn btn-primary m-1">
+
+                        <i class="fa-brands fa-google me-1"></i>
+                        <i class="fa-brands fa-github me-1"></i>
+                        Sign In
+
+                    </a>
+
+                <% } else { %>
+
+                    <p class="text-success mb-0">
+
+                        <i class="fa-solid fa-circle-check"></i>
+                        You are currently authenticated.
+
+                    </p>
+
+                <% } %>
+
             </div>
 
         </div>

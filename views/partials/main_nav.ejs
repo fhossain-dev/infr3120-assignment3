@@ -21,43 +21,92 @@
 
         <!-- Navigation links -->
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
 
+                <!-- Home -->
                 <li class="nav-item">
-                    <% if(title == "Home") { %>
-                        <a class="nav-link active" href="/">
-                            <i class="fa-solid fa-house"></i> Home
-                        </a>
-                    <% } else { %>
-                        <a class="nav-link" href="/">
-                            <i class="fa-solid fa-house"></i> Home
-                        </a>
-                    <% } %>
+                    <a class="nav-link <%= title == 'Home' ? 'active' : '' %>"
+                       href="/">
+                        <i class="fa-solid fa-house"></i> Home
+                    </a>
                 </li>
 
+                <!-- Assignments -->
                 <li class="nav-item">
-                    <% if(title == "Assignments") { %>
-                        <a class="nav-link active" href="/assignments">
-                            <i class="fa-solid fa-list-check"></i> Assignments
-                        </a>
-                    <% } else { %>
-                        <a class="nav-link" href="/assignments">
-                            <i class="fa-solid fa-list-check"></i> Assignments
-                        </a>
-                    <% } %>
+                    <a class="nav-link <%= title == 'Assignments' ? 'active' : '' %>"
+                       href="/assignments">
+                        <i class="fa-solid fa-list-check"></i> Assignments
+                    </a>
                 </li>
 
-                <li class="nav-item">
-                    <% if(title == "Add Assignment") { %>
-                        <a class="nav-link active" href="/assignments/add">
+                <% if(isAuthenticated) { %>
+
+                    <!-- Add assignment -->
+                    <li class="nav-item">
+                        <a class="nav-link <%= title == 'Add Assignment' ? 'active' : '' %>"
+                           href="/assignments/add">
                             <i class="fa-solid fa-plus"></i> Add Assignment
                         </a>
-                    <% } else { %>
-                        <a class="nav-link" href="/assignments/add">
-                            <i class="fa-solid fa-plus"></i> Add Assignment
+                    </li>
+
+                    <!-- Authenticated user information -->
+                    <li class="nav-item dropdown ms-lg-3">
+
+                        <a class="nav-link dropdown-toggle text-white"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+
+                            <% if(user.provider == 'google') { %>
+                                <i class="fa-brands fa-google"></i>
+                            <% } else if(user.provider == 'github') { %>
+                                <i class="fa-brands fa-github"></i>
+                            <% } else { %>
+                                <i class="fa-solid fa-user-circle"></i>
+                            <% } %>
+
+                            <%= user.displayName %>
+
                         </a>
-                    <% } %>
-                </li>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            <li>
+                                <span class="dropdown-item-text text-muted small">
+                                    Signed in with
+                                    <%= user.provider == 'google' ? 'Google' : 'GitHub' %>
+                                </span>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <!-- Logout -->
+                            <li>
+                                <form action="/auth/logout" method="post">
+                                    <button type="submit"
+                                            class="dropdown-item text-danger">
+                                        <i class="fa-solid fa-right-from-bracket"></i>
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                <% } else { %>
+
+                    <!-- Guest login -->
+                    <li class="nav-item">
+                        <a class="nav-link <%= title == 'Login' ? 'active' : '' %>"
+                           href="/auth/login">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login
+                        </a>
+                    </li>
+
+                <% } %>
 
             </ul>
         </div>

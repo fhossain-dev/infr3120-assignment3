@@ -5,7 +5,30 @@ let router = express.Router();
 // Connect the router with the assignment model
 let Assignment = require('../models/assignment');
 
-/* Read Operation */
+// Authentication middleware
+function requireAuth(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+
+    return res.redirect('/auth/login');
+}
+
+// Protect against cross-origin modification requests
+function requireSameOrigin(req, res, next) {
+    const expectedOrigin = new URL(
+        process.env.GOOGLE_CALLBACK_URL
+    ).origin;
+
+    if (req.get('origin') !== expectedOrigin) {
+        return res.status(403).send('Invalid request origin');
+    }
+
+    next();
+}
+
+/* Read Operation - Public Access */
+
 router.get('/', async(req, res, next) => {
     try {
         const Assignmentlist = await Assignment.find();
@@ -21,17 +44,17 @@ router.get('/', async(req, res, next) => {
     }
 });
 
-/* Create Operation */
+/* Create Operation - Authentication Required */
 
 // Display the add assignment form
-router.get('/add', function(req, res, next) {
+router.get('/add', requireAuth, function(req, res, next) {
     res.render('Assignments/add', {
         title: 'Add Assignment'
     });
 });
 
 // Process the submitted assignment form
-router.post('/add', async(req, res, next) => {
+router.post('/add', requireAuth, requireSameOrigin, async(req, res, next) => {
     try {
         let newAssignment = new Assignment({
             name: req.body.name,
@@ -52,10 +75,10 @@ router.post('/add', async(req, res, next) => {
     }
 });
 
-/* Update Operation */
+/* Update Operation - Authentication Required */
 
 // Display the edit assignment form
-router.get('/edit/:id', async(req, res, next) => {
+router.get('/edit/:id', requireAuth, async(req, res, next) => {
     try {
         let id = req.params.id;
         let assignment = await Assignment.findById(id);
@@ -76,7 +99,7 @@ router.get('/edit/:id', async(req, res, next) => {
 });
 
 // Process the updated assignment information
-router.post('/edit/:id', async(req, res, next) => {
+router.post('/edit/:id', requireAuth, requireSameOrigin, async(req, res, next) => {
     try {
         let id = req.params.id;
         let assignment = await Assignment.findById(id);
@@ -102,10 +125,10 @@ router.post('/edit/:id', async(req, res, next) => {
     }
 });
 
-/* Delete Operation */
+/* Delete Operation - Authentication Required */
 
 // Delete the selected assignment
-router.post('/delete/:id', async(req, res, next) => {
+router.post('/delete/:id', requireAuth, requireSameOrigin, async(req, res, next) => {
     try {
         let id = req.params.id;
         let assignment = await Assignment.findByIdAndDelete(id);
